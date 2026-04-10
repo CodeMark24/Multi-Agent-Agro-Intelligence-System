@@ -15,10 +15,7 @@ AgroAgent is a full-stack AI application that provides smart crop recommendation
 # Install frontend dependencies
 npm install
 
-# Install backend dependencies
-pip install -r requirements.txt
 ```
-
 ### 2. Environment Configuration
 Create a `.env` file in the root directory:
 ```env
