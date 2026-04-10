@@ -1,0 +1,99 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores user preferences and profile information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "The unique Firebase Auth ID." },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "location": {
+          "type": "object",
+          "properties": {
+            "latitude": { "type": "number" },
+            "longitude": { "type": "number" },
+            "city": { "type": "string" },
+            "country": { "type": "string" }
+          }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "FieldAnalysis": {
+      "title": "Field Analysis",
+      "description": "Stores agronomy analysis results.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "inputData": {
+          "type": "object",
+          "properties": {
+            "temperature": { "type": "number" },
+            "humidity": { "type": "number" },
+            "ph": { "type": "number" },
+            "rainfall": { "type": "number" },
+            "targetCrops": { "type": "string" }
+          }
+        },
+        "recommendation": {
+          "type": "object",
+          "properties": {
+            "crop": { "type": "string" },
+            "confidence": { "type": "number" },
+            "reasoning": { "type": "string" },
+            "fertilizer": { "type": "string" },
+            "predictedYield": { "type": "number" },
+            "risks": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "location": {
+          "type": "object",
+          "properties": {
+            "city": { "type": "string" },
+            "country": { "type": "string" }
+          }
+        }
+      },
+      "required": ["uid", "timestamp", "inputData", "recommendation"]
+    },
+    "MarketWatch": {
+      "title": "Market Watch",
+      "description": "Stores market analysis for tracked crops.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "crop": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "marketData": {
+          "type": "object",
+          "properties": {
+            "currentPrice": { "type": "number" },
+            "demandLevel": { "type": "string" },
+            "sentiment": { "type": "string" },
+            "volatility": { "type": "string" },
+            "bestSellingMonth": { "type": "string" }
+          }
+        }
+      },
+      "required": ["uid", "crop", "timestamp", "marketData"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile documents."
+    },
+    "/analyses/{analysisId}": {
+      "schema": "FieldAnalysis",
+      "description": "Agronomy analysis history."
+    },
+    "/watchlist/{watchId}": {
+      "schema": "MarketWatch",
+      "description": "Market intelligence watchlist."
+    }
+  }
+}

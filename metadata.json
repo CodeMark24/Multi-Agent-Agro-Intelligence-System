@@ -1,0 +1,5 @@
+{
+  "name": "AgroAgent: Smart Crop Advisor",
+  "description": "An agentic AI prototype for crop recommendation and yield prediction based on environmental data.",
+  "requestFramePermissions": ["geolocation"]
+}
